@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10120f">
+  <meta name="description" content="Русскоязычная HTML-презентация о Drimia intricata (Schizobasis intricata) с подробным протоколом проращивания семян и домашнего ухода.">
+  <title>Drimia intricata — семена, природа и домашний уход</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2310120f'/%3E%3Ccircle cx='32' cy='43' r='14' fill='%23d6b978'/%3E%3Cpath d='M32 31C19 18 20 8 25 6M32 31C41 20 43 9 39 5M32 29C31 16 34 10 46 8' fill='none' stroke='%23a8c48c' stroke-width='2'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --coal: #10120f;
+      --coal-2: #1a1d18;
+      --paper: #eee9dc;
+      --paper-2: #ded6c4;
+      --moss: #a8c48c;
+      --sand: #d6b978;
+      --rust: #bd7357;
+      --white: #f8f7f2;
+      --muted-dark: #aeb2a7;
+      --muted-light: #666b61;
+      --line-dark: rgba(248,247,242,.17);
+      --line-light: rgba(16,18,15,.18);
+      --pad-x: clamp(24px, 5vw, 82px);
+      --pad-y: clamp(66px, 8vh, 92px);
+      --ease: cubic-bezier(.2,.78,.2,1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--coal); }
+    body {
+      color: var(--white);
+      font-family: Inter, Aptos, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; text-underline-offset: .18em; }
+    em, .latin { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+    img { display: block; }
+
+    .deck { position: relative; width: 100%; height: 100%; isolation: isolate; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(3.2%);
+      transition: opacity .38s var(--ease), transform .55s var(--ease), visibility 0s linear .55s;
+      background: var(--coal);
+    }
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0);
+      transition-delay: 0s;
+    }
+    .slide.previous { transform: translateX(-2.4%); }
+    .slide.light { color: var(--coal); background: var(--paper); }
+    .slide-inner {
+      position: relative;
+      min-height: 100%;
+      padding: var(--pad-y) var(--pad-x) clamp(92px, 11vh, 118px);
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 clamp(18px, 3vh, 32px);
+      color: var(--moss);
+      font-size: clamp(10px, .86vw, 13px);
+      font-weight: 780;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .light .kicker { color: #536947; }
+    .kicker::before { content: ""; width: 32px; height: 2px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 1040px;
+      margin-bottom: 24px;
+      font-size: clamp(50px, 8.3vw, 126px);
+      line-height: .84;
+      letter-spacing: -.065em;
+      font-weight: 770;
+    }
+    h2 {
+      max-width: 970px;
+      margin-bottom: clamp(20px, 3.2vh, 38px);
+      font-size: clamp(36px, 5.7vw, 82px);
+      line-height: .9;
+      letter-spacing: -.055em;
+      font-weight: 735;
+    }
+    h3 { margin-bottom: 8px; font-size: clamp(16px, 1.35vw, 22px); line-height: 1.15; }
+    p { color: var(--muted-dark); font-size: clamp(14px, 1.25vw, 19px); line-height: 1.48; }
+    .light p { color: var(--muted-light); }
+    .lead { max-width: 760px; color: var(--white); font-size: clamp(18px, 1.75vw, 27px); line-height: 1.38; }
+    .light .lead { color: #252920; }
+    .accent { color: var(--moss); }
+    .light .accent { color: #4f6741; }
+    .sand { color: var(--sand); }
+    .light .sand { color: #7a5a20; }
+    .rust { color: var(--rust); }
+    .small { font-size: clamp(11px, .92vw, 14px); }
+    .micro { font-size: clamp(10px, .8vw, 12px); }
+    .line { height: 1px; margin: 20px 0; background: var(--line-dark); }
+    .light .line { background: var(--line-light); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, .95fr);
+      gap: clamp(34px, 6vw, 92px);
+      align-items: center;
+      min-height: calc(100vh - 182px);
+    }
+    .split.media-wide { grid-template-columns: minmax(330px, .75fr) minmax(0, 1.25fr); }
+    .copy { min-width: 0; }
+    .photo {
+      position: relative;
+      min-height: min(68vh, 700px);
+      overflow: hidden;
+      background: #262920;
+    }
+    .photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+    .photo::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); pointer-events: none; }
+    .credit {
+      position: absolute;
+      z-index: 3;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      padding: 5px 7px;
+      width: fit-content;
+      max-width: calc(100% - 24px);
+      color: rgba(255,255,255,.88);
+      background: rgba(16,18,15,.76);
+      font-size: 9px;
+      line-height: 1.25;
+    }
+    .credit a { text-decoration: none; }
+
+    .hero { background: #080a08; }
+    .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 57% 56%; transform: scale(1.035); transition: transform 7s var(--ease); }
+    .active .hero-image { transform: scale(1); }
+    .hero-panel {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: min(57vw, 880px);
+      background: rgba(9,11,9,.86);
+      border-right: 1px solid rgba(255,255,255,.2);
+    }
+    .hero .slide-inner { display: flex; align-items: flex-end; }
+    .hero-copy { position: relative; z-index: 2; max-width: 880px; padding-bottom: 1vh; }
+    .hero h1 { font-size: clamp(52px, 8.1vw, 124px); }
+    .hero .lead { max-width: 625px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 1px; margin-top: 24px; background: rgba(255,255,255,.18); width: fit-content; }
+    .tag { padding: 8px 11px; background: rgba(16,18,15,.92); color: #d8ddd2; font-size: 11px; letter-spacing: .05em; }
+    .hero-credit { position: absolute; right: 18px; bottom: 74px; z-index: 4; }
+
+    .mosaic { display: grid; gap: 0; min-height: min(69vh, 710px); background: #272b24; overflow: hidden; }
+    .mosaic.three { grid-template-columns: 1.1fr .9fr; grid-template-rows: 1fr 1fr; }
+    .mosaic.three figure:first-child { grid-row: 1 / 3; }
+    .mosaic.four { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+    .mosaic.seed { grid-template-columns: 1.15fr .85fr; grid-template-rows: 1fr 1fr; }
+    .mosaic.seed figure:first-child { grid-row: 1 / 3; }
+    .mosaic figure { position: relative; min-height: 0; margin: 0; overflow: hidden; }
+    .mosaic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .mosaic figure::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+    .mosaic .credit { left: 8px; right: 8px; bottom: 7px; font-size: 8px; }
+
+    .facts { margin: 0; padding: 0; list-style: none; }
+    .facts li {
+      display: grid;
+      grid-template-columns: minmax(94px, .34fr) 1fr;
+      gap: 18px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line-dark);
+      color: #e7e9e2;
+      font-size: clamp(14px, 1.18vw, 18px);
+      line-height: 1.38;
+    }
+    .light .facts li { color: #262a22; border-color: var(--line-light); }
+    .facts li:last-child { border-bottom: 1px solid var(--line-dark); }
+    .light .facts li:last-child { border-color: var(--line-light); }
+    .facts b { color: var(--moss); font-size: .72em; letter-spacing: .11em; text-transform: uppercase; }
+    .light .facts b { color: #536947; }
+
+    .source-label {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 6px 9px;
+      border-left: 3px solid var(--sand);
+      color: #d7d9d2;
+      background: #1c1f1a;
+      font-size: clamp(10px, .85vw, 13px);
+    }
+    .light .source-label { color: #464b41; background: #e3dccd; }
+    .source-label.practice { border-color: var(--rust); }
+
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; border-top: 1px solid var(--line-dark); }
+    .light .stat-row { border-color: var(--line-light); }
+    .stat { padding: 18px 18px 0 0; border-right: 1px solid var(--line-dark); }
+    .light .stat { border-color: var(--line-light); }
+    .stat + .stat { padding-left: 18px; }
+    .stat:last-child { border-right: 0; }
+    .stat strong { display: block; margin-bottom: 6px; color: var(--sand); font-size: clamp(24px, 3vw, 44px); letter-spacing: -.04em; }
+    .light .stat strong { color: #705521; }
+    .stat span { display: block; color: var(--muted-dark); font-size: clamp(11px, .9vw, 14px); line-height: 1.35; }
+    .light .stat span { color: var(--muted-light); }
+
+    .bridge { border-top: 1px solid var(--line-dark); }
+    .light .bridge { border-color: var(--line-light); }
+    .bridge-row {
+      display: grid;
+      grid-template-columns: 1fr 30px 1.1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .light .bridge-row { border-color: var(--line-light); }
+    .bridge-row span { color: var(--muted-dark); font-size: clamp(12px, 1vw, 15px); }
+    .light .bridge-row span { color: var(--muted-light); }
+    .bridge-row b { font-size: clamp(13px, 1.08vw, 16px); }
+    .bridge-row i { color: var(--moss); font-style: normal; text-align: center; }
+    .light .bridge-row i { color: #536947; }
+
+    .mix { margin-top: 24px; }
+    .mix-bar { display: flex; height: clamp(58px, 8vh, 82px); overflow: hidden; border: 1px solid var(--line-dark); }
+    .light .mix-bar { border-color: var(--line-light); }
+    .mix-part { display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; min-width: 0; color: #12140f; }
+    .mix-part strong { font-size: clamp(17px, 2vw, 29px); line-height: 1; }
+    .mix-part span { margin-top: 4px; font-size: clamp(8px, .72vw, 11px); line-height: 1.1; }
+    .mineral { background: var(--sand); }
+    .organic { background: var(--moss); }
+    .fine { background: #9a8060; color: white; }
+    .mix-notes { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 16px; }
+    .mix-notes div { padding-top: 10px; border-top: 2px solid var(--line-dark); }
+    .light .mix-notes div { border-color: var(--line-light); }
+    .mix-notes b { display: block; margin-bottom: 5px; color: var(--white); font-size: clamp(12px, 1vw, 15px); }
+    .light .mix-notes b { color: #272b23; }
+    .mix-notes span { color: var(--muted-dark); font-size: clamp(10px, .86vw, 13px); line-height: 1.32; }
+    .light .mix-notes span { color: var(--muted-light); }
+
+    .steps { counter-reset: step; margin: 0; padding: 0; list-style: none; }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 50px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line-dark); }
+    .light .steps li { border-color: var(--line-light); }
+    .steps li::before { content: counter(step, decimal-leading-zero); color: var(--sand); font-size: clamp(18px, 1.7vw, 26px); font-weight: 760; }
+    .light .steps li::before { color: #745823; }
+    .steps strong { display: block; margin-bottom: 4px; font-size: clamp(14px, 1.18vw, 18px); }
+    .steps span { display: block; color: var(--muted-dark); font-size: clamp(12px, 1vw, 15px); line-height: 1.35; }
+    .light .steps span { color: var(--muted-light); }
+
+    .conditions { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); }
+    .light .conditions { background: var(--line-light); border-color: var(--line-light); }
+    .condition { padding: clamp(16px, 2.4vw, 28px); background: var(--coal); }
+    .light .condition { background: var(--paper); }
+    .condition b { display: block; margin-bottom: 10px; color: var(--moss); font-size: clamp(23px, 3vw, 45px); letter-spacing: -.04em; }
+    .light .condition b { color: #536947; }
+    .condition strong { display: block; margin-bottom: 5px; font-size: clamp(13px, 1.1vw, 17px); }
+    .condition span { color: var(--muted-dark); font-size: clamp(11px, .95vw, 14px); line-height: 1.38; }
+    .light .condition span { color: var(--muted-light); }
+
+    .timeline { margin-top: 22px; }
+    .timeline-row { display: grid; grid-template-columns: minmax(86px,.24fr) 1fr; gap: 18px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line-dark); }
+    .light .timeline-row { border-color: var(--line-light); }
+    .timeline-row time { color: var(--sand); font-size: clamp(12px, 1vw, 15px); font-weight: 760; letter-spacing: .03em; }
+    .light .timeline-row time { color: #745823; }
+    .timeline-row b { display: block; margin-bottom: 3px; font-size: clamp(14px, 1.15vw, 17px); }
+    .timeline-row span { color: var(--muted-dark); font-size: clamp(11px, .96vw, 14px); line-height: 1.35; }
+    .light .timeline-row span { color: var(--muted-light); }
+
+    .diagnostic { width: 100%; border-collapse: collapse; font-size: clamp(11px, .95vw, 14px); }
+    .diagnostic th { padding: 10px 10px 10px 0; color: var(--moss); text-align: left; font-size: .78em; letter-spacing: .1em; text-transform: uppercase; }
+    .light .diagnostic th { color: #536947; }
+    .diagnostic td { padding: 12px 14px 12px 0; border-top: 1px solid var(--line-dark); vertical-align: top; line-height: 1.38; }
+    .light .diagnostic td { border-color: var(--line-light); }
+    .diagnostic td:nth-child(2) { color: var(--muted-dark); }
+    .light .diagnostic td:nth-child(2) { color: var(--muted-light); }
+
+    .recipe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); }
+    .light .recipe { background: var(--line-light); border-color: var(--line-light); }
+    .recipe div { padding: clamp(16px, 2.2vw, 26px); background: var(--coal); }
+    .light .recipe div { background: var(--paper); }
+    .recipe b { display: block; margin-bottom: 7px; color: var(--sand); font-size: clamp(19px, 2vw, 30px); }
+    .light .recipe b { color: #745823; }
+    .recipe span { color: var(--muted-dark); font-size: clamp(11px, .95vw, 14px); line-height: 1.35; }
+    .light .recipe span { color: var(--muted-light); }
+
+    .sources { margin: 0; padding: 0; list-style: none; }
+    .sources li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-dark); color: var(--muted-dark); font-size: clamp(10px, .84vw, 13px); line-height: 1.35; }
+    .light .sources li { color: var(--muted-light); border-color: var(--line-light); }
+    .sources b { color: var(--sand); }
+    .light .sources b { color: #745823; }
+    .sources a { color: var(--white); }
+    .light .sources a { color: #20231d; }
+    .photo-credits { columns: 2; column-gap: 30px; }
+    .photo-credits li { break-inside: avoid; }
+
+    .topline {
+      position: fixed;
+      z-index: 50;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255,255,255,.12);
+    }
+    .progress { width: 5%; height: 100%; background: var(--moss); transition: width .45s var(--ease); }
+    .chrome {
+      position: fixed;
+      z-index: 55;
+      left: clamp(14px, 2.4vw, 34px);
+      right: clamp(14px, 2.4vw, 34px);
+      bottom: max(14px, env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      pointer-events: none;
+    }
+    .brand, .counter { color: rgba(255,255,255,.7); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; text-shadow: 0 1px 5px #000; }
+    .counter { justify-self: end; font-variant-numeric: tabular-nums; }
+    .nav { display: flex; gap: 2px; padding: 3px; background: rgba(16,18,15,.86); border: 1px solid rgba(255,255,255,.2); pointer-events: auto; }
+    .nav button {
+      width: 42px;
+      height: 38px;
+      border: 0;
+      color: white;
+      background: transparent;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav button:hover { color: var(--coal); background: var(--moss); }
+    .nav button:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+    .nav button:disabled { opacity: .3; cursor: default; }
+
+    @media (max-width: 900px) {
+      :root { --pad-y: 62px; }
+      .split, .split.media-wide { grid-template-columns: 1fr; gap: 26px; align-items: start; }
+      .photo, .mosaic { min-height: 48vh; }
+      .hero-panel { width: 76vw; }
+      .stat-row { grid-template-columns: 1fr; }
+      .stat { border-right: 0; border-bottom: 1px solid var(--line-dark); padding: 12px 0; }
+      .stat + .stat { padding-left: 0; }
+      .mix-notes, .recipe { grid-template-columns: 1fr; }
+      .photo-credits { columns: 1; }
+    }
+
+    @media (min-width: 901px) and (max-height: 950px) {
+      :root { --pad-y: 52px; }
+      .slide-inner { padding-bottom: 68px; }
+      .split, .split.media-wide { min-height: calc(100vh - 120px); }
+      h2 { margin-bottom: 18px; font-size: clamp(34px, 4.4vw, 64px); }
+      .kicker { margin-bottom: 18px; }
+      .photo, .mosaic { min-height: min(64vh, 575px); }
+      .facts li { padding: 9px 0; }
+      .steps li { padding: 8px 0; }
+      .condition { padding: 14px 18px; }
+      .timeline-row { padding: 9px 0; }
+      .diagnostic td { padding: 8px 12px 8px 0; }
+      .sources li { padding: 7px 0; }
+      .source-label { margin-top: 12px; }
+      .stat-row { margin-top: 20px; }
+      .stat { padding-top: 12px; }
+    }
+
+    @media (max-width: 600px) {
+      :root { --pad-x: 18px; --pad-y: 58px; }
+      h1 { font-size: clamp(43px, 16vw, 76px); }
+      h2 { font-size: clamp(34px, 11.5vw, 58px); }
+      .hero-panel { width: 100%; height: 72%; inset: auto 0 0 0; border-right: 0; border-top: 1px solid rgba(255,255,255,.2); }
+      .hero .slide-inner { align-items: flex-end; }
+      .hero h1 { font-size: clamp(45px, 16vw, 72px); }
+      .hero .lead { font-size: 17px; }
+      .hero-credit { display: none; }
+      .photo { min-height: 54vh; }
+      .mosaic { min-height: 62vh; }
+      .mosaic.three, .mosaic.seed { grid-template-columns: 1fr 1fr; grid-template-rows: 1.08fr .92fr; }
+      .mosaic.three figure:first-child, .mosaic.seed figure:first-child { grid-column: 1 / 3; grid-row: 1; }
+      .facts li { grid-template-columns: 86px 1fr; gap: 10px; }
+      .conditions { grid-template-columns: 1fr; }
+      .bridge-row { grid-template-columns: 1fr; gap: 4px; }
+      .bridge-row i { text-align: left; transform: rotate(90deg); width: 12px; }
+      .mix-notes { gap: 8px; }
+      .diagnostic th:nth-child(2), .diagnostic td:nth-child(2) { display: none; }
+      .chrome { grid-template-columns: 1fr auto; }
+      .brand { display: none; }
+      .nav { justify-self: start; }
+      .counter { grid-column: 2; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition-duration: .01ms !important; }
+    }
+
+    @media print {
+      html, body { height: auto; overflow: visible; }
+      .deck { height: auto; }
+      .slide { position: relative; min-height: 100vh; opacity: 1; visibility: visible; transform: none; page-break-after: always; overflow: hidden; }
+      .chrome, .topline { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-live="polite">
+    <section class="slide hero active" data-title="Обложка">
+      <img class="hero-image" src="assets/hero.webp" alt="Drimia intricata среди камней в природном местообитании">
+      <div class="hero-panel"></div>
+      <div class="slide-inner">
+        <div class="hero-copy">
+          <div class="kicker">семена · природа · коллекция</div>
+          <h1><span class="latin">Drimia</span><br><span class="accent latin">intricata</span></h1>
+          <p class="lead">Она же <span class="latin">Schizobasis intricata</span>. Точный старт из семени — и спокойный уход за взрослой луковицей.</p>
+          <div class="hero-meta">
+            <span class="tag">21 экран</span><span class="tag">9 о посеве</span><span class="tag">обновлено 14.08.2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="credit hero-credit"><a href="https://www.inaturalist.org/observations/72247359" target="_blank" rel="noreferrer">Sarel Eloff · iNaturalist · CC BY-NC</a></div>
+    </section>
+
+    <section class="slide light" data-title="Название">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">01 · систематика</div>
+          <h2>Два имени.<br><span class="accent">Один вид.</span></h2>
+          <p class="lead"><span class="latin">Drimia intricata</span> — принятое имя; <span class="latin">Schizobasis intricata</span> — его ботанический синоним.</p>
+          <ul class="facts">
+            <li><b>Полное имя</b><span><span class="latin">Drimia intricata</span> (Baker) J.C.Manning &amp; Goldblatt</span></li>
+            <li><b>Семейство</b><span>Asparagaceae · порядок Asparagales</span></li>
+            <li><b>Не путать</b><span>Сходная «вьющаяся луковица» <span class="latin">Bowiea volubilis</span> — другой вид.</span></li>
+          </ul>
+          <div class="source-label">Подтверждено: GBIF [1–2], RHS [5], обзор группы 2014 года [3]</div>
+        </div>
+        <div class="mosaic three" aria-label="Цветки и домашнее растение">
+          <figure><img src="assets/bulb-home.webp" alt="Луковица Drimia intricata в горшке"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/333961876" target="_blank" rel="noreferrer">Qingchen Ye · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/flowers.webp" alt="Цветки Drimia intricata в природе"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/65572773" target="_blank" rel="noreferrer">Craig Peter · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/home-flower.webp" alt="Цветение Drimia intricata дома"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/118766759" target="_blank" rel="noreferrer">Yulia Kozina · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Ареал">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">02 · где растёт</div>
+          <h2>Большой ареал.<br><span class="sand">Малые карманы почвы.</span></h2>
+          <p class="lead">Вид широко распространён в сезонно сухих районах Африки — от Восточной Африки до юга континента.</p>
+          <div class="stat-row">
+            <div class="stat"><strong>250–3540 м</strong><span>диапазон высот, приведённый в LLIFLE</span></div>
+            <div class="stat"><strong>камни</strong><span>скальные площадки, щели и хорошо дренированные карманы</span></div>
+            <div class="stat"><strong>летние дожди</strong><span>широкая трактовка вида в обзоре Manning et al.</span></div>
+          </div>
+          <div class="source-label">Наука: ареал — POWO [4] и Manning et al. [3]; микроместообитание — LLIFLE [7]</div>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/habitat-rocks.webp" alt="Drimia intricata между камнями в Южной Африке"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/72247359" target="_blank" rel="noreferrer">Sarel Eloff · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/habitat-woodland.webp" alt="Лесистое местообитание Drimia intricata в Замбии"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/327147361" target="_blank" rel="noreferrer">Nicholas Wightman · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/habitat-zambia.webp" alt="Drimia intricata в каменистом лесу миомбо"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/142366732" target="_blank" rel="noreferrer">Nicholas Wightman · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide light" data-title="Морфология">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">03 · как устроена</div>
+          <h2>Луковица хранит.<br><span class="accent">Стебли кормят.</span></h2>
+          <ul class="facts">
+            <li><b>Луковица</b><span>у взрослого растения обычно 2,5–5(–6) см, частично погружённая; со временем возможна куртина.</span></li>
+            <li><b>Ювенильные листья</b><span>1–2 тонких листа, примерно 6–10 см; недолговечны.</span></li>
+            <li><b>Зелёные побеги</b><span>тонкие, многократно ветвящиеся, до 50 см; берут на себя фотосинтез.</span></li>
+            <li><b>Цветки</b><span>очень мелкие, беловатые или бледно-жёлтые; отдельные цветки раскрываются ночью.</span></li>
+          </ul>
+          <div class="source-label">Морфологическое резюме: LLIFLE [7] с библиографией флор и ревизий</div>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/nature-whole.webp" alt="Целое растение Drimia intricata в природе"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/65572773" target="_blank" rel="noreferrer">Craig Peter · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/flower-macro.webp" alt="Макросъёмка цветка Drimia intricata"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/65572773" target="_blank" rel="noreferrer">Craig Peter · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/home-stems.webp" alt="Ветвящиеся зелёные стебли в коллекции"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/240505616" target="_blank" rel="noreferrer">Oleksandr Shynder · CC BY</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Перевод природы домой">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">04 · домашняя логика</div>
+          <h2>Не копировать пустыню.<br><span class="sand">Копировать ритм.</span></h2>
+          <div class="bridge">
+            <div class="bridge-row"><span>Щель между камнями</span><i>→</i><b>воздушный субстрат и быстрый слив</b></div>
+            <div class="bridge-row"><span>Сезонные дожди</span><i>→</i><b>полив в росте, сухая пауза в покое</b></div>
+            <div class="bridge-row"><span>Яркое открытое место</span><i>→</i><b>много света, но постепенная адаптация</b></div>
+            <div class="bridge-row"><span>Тень камня на луковице</span><i>→</i><b>не перегревать саму луковицу</b></div>
+          </div>
+          <p class="small" style="margin-top:18px">Календарь вторичен. Главный сигнал — появление или усыхание зелёного побега.</p>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/habitat-rocks.webp" alt="Растение в щели между камнями"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/72247359" target="_blank" rel="noreferrer">Природа · Sarel Eloff · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/home-pot.webp" alt="Drimia intricata в горшке у окна"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/118766759" target="_blank" rel="noreferrer">Дом · Yulia Kozina · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/bulb-home.webp" alt="Луковица в минеральном субстрате"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/333961876" target="_blank" rel="noreferrer">Дом · Qingchen Ye · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide light" data-title="Зрелые семена">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">05 · семена / зрелость</div>
+          <h2>Ждать не цветок.<br><span class="accent">Ждать сухую коробочку.</span></h2>
+          <ul class="facts">
+            <li><b>Незрелая</b><span>зелёная, плотная коробочка — семена ещё дозревают.</span></li>
+            <li><b>Готова</b><span>стенка светлеет, становится бумажной и начинает раскрываться по швам.</span></li>
+            <li><b>Семя</b><span>чёрное, плоское или угловато-клиновидное, около 2,5 мм.</span></li>
+            <li><b>Сбор</b><span>наденьте бумажный пакетик до полного раскрытия: семена легко высыпаются.</span></li>
+          </ul>
+          <div class="source-label">Размер и форма: LLIFLE [7]; полевые описания наблюдений [10–12]</div>
+        </div>
+        <div class="mosaic seed">
+          <figure><img src="assets/seeds-black.webp" alt="Чёрные семена в раскрывшейся коробочке Drimia intricata"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/26268794" target="_blank" rel="noreferrer">Marion Maclean · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/fruits-green.webp" alt="Зелёные незрелые коробочки Drimia intricata"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/327147361" target="_blank" rel="noreferrer">Nicholas Wightman · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/fruits-ripe.webp" alt="Сухие зрелые коробочки Drimia intricata"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/142366732" target="_blank" rel="noreferrer">Nicholas Wightman · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Свежесть семян">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">06 · семена / до посева</div>
+          <h2>Свежесть важнее<br><span class="sand">сложной обработки.</span></h2>
+          <ol class="steps">
+            <li><div><strong>Уточните дату сбора</strong><span>Для редких луковичных неизвестный возраст семян — главный источник неопределённости.</span></div></li>
+            <li><div><strong>Отберите полные семена</strong><span>Уберите пустые оболочки, мусор и явно повреждённые экземпляры.</span></div></li>
+            <li><div><strong>Не замачивайте надолго</strong><span>Предварительное многочасовое замачивание не подтверждено для этого вида и повышает риск плесени.</span></div></li>
+            <li><div><strong>Сейте партиями</strong><span>Если семян много, разделите посев на два контейнера: это страхует ошибку режима.</span></div></li>
+          </ol>
+          <div class="source-label practice">Практика: надёжного исследования долговечности семян именно этого вида не найдено</div>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/seeds-black.webp" alt="Зрелые чёрные семена Drimia intricata"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/26268794" target="_blank" rel="noreferrer">Marion Maclean · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/fruits-ripe.webp" alt="Раскрывающаяся коробочка"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/142366732" target="_blank" rel="noreferrer">Nicholas Wightman · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/capsules-home.webp" alt="Созревающие плоды Drimia intricata"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/52262474" target="_blank" rel="noreferrer">leandra-k_89 · CC BY-SA</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide light" data-title="Субстрат для посева">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">07 · семена / почвенный анализ</div>
+          <h2>Вода доступна.<br><span class="accent">Воздух остаётся.</span></h2>
+          <p>Лабораторного анализа природной почвы для вида найти не удалось. Поэтому ниже — <b>функциональная модель</b>, основанная на каменистом местообитании и практике выращивания.</p>
+          <div class="mix">
+            <div class="mix-bar" aria-label="Смесь для посева: 60 процентов минералов и 40 процентов органики">
+              <div class="mix-part mineral" style="width:60%"><strong>60%</strong><span>минеральная часть</span></div>
+              <div class="mix-part organic" style="width:40%"><strong>40%</strong><span>влагоёмкая часть</span></div>
+            </div>
+            <div class="mix-notes">
+              <div><b>30% пемза / перлит</b><span>поры и быстрый слив</span></div>
+              <div><b>30% крупный песок / цеолит</b><span>структура 1–3 мм</span></div>
+              <div><b>40% кокос / просеянный грунт</b><span>равномерная влага для корешка</span></div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><strong>pH 6–7</strong><span>рабочий ориентир, не опубликованный видовой норматив</span></div>
+            <div class="stat"><strong>без пыли</strong><span>мелкая фракция забивает поры</span></div>
+            <div class="stat"><strong>без болота</strong><span>после полива вода должна свободно уйти</span></div>
+          </div>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/habitat-zambia.webp" alt="Каменистый карман почвы в природе"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/142366732" target="_blank" rel="noreferrer">Природа · Nicholas Wightman · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/seedling-tray.webp" alt="Коллекционные горшки с минеральным верхним слоем"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/216830080" target="_blank" rel="noreferrer">Коллекция · Igor Balashov · CC BY</a></figcaption></figure>
+          <figure><img src="assets/bulb-home.webp" alt="Взрослая луковица в пористом субстрате"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/333961876" target="_blank" rel="noreferrer">Коллекция · Qingchen Ye · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Подготовка посева">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">08 · семена / подготовка</div>
+          <h2>Сначала среда.<br><span class="sand">Потом семя.</span></h2>
+          <ol class="steps">
+            <li><div><strong>Невысокий контейнер 6–8 см</strong><span>Обязательно несколько дренажных отверстий; прозрачная крышка — отдельно.</span></div></li>
+            <li><div><strong>Чистые компоненты</strong><span>Промойте минеральную фракцию, используйте чистый горшок и свежую органическую часть.</span></div></li>
+            <li><div><strong>Увлажнение до посева</strong><span>Смесь влажная по всему объёму, но при сжатии из неё не течёт вода.</span></div></li>
+            <li><div><strong>Этикетка</strong><span>Название, источник семян, дата сбора и дата посева — это часть эксперимента.</span></div></li>
+          </ol>
+          <div class="source-label practice">Стартовый протокол · чистота важнее профилактического фунгицида</div>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/seedling-tray.webp" alt="Небольшие контейнеры для выращивания луковичных"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/216830080" target="_blank" rel="noreferrer">Igor Balashov · CC BY</a></figcaption></figure>
+          <figure><img src="assets/seedling-wild.webp" alt="Молодое растение в рыхлой природной почве"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/225054976" target="_blank" rel="noreferrer">Jimmy Whatmore · CC0</a></figcaption></figure>
+          <figure><img src="assets/seeds-black.webp" alt="Мелкие чёрные семена вида"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/26268794" target="_blank" rel="noreferrer">Marion Maclean · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide light" data-title="Посев шаг за шагом">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">09 · семена / посев</div>
+          <h2>Пять действий.<br><span class="accent">Без глубокого захоронения.</span></h2>
+          <ol class="steps">
+            <li><div><strong>Разложите</strong><span>Плашмя, с интервалом 1–1,5 см: корешкам будет легче разойтись.</span></div></li>
+            <li><div><strong>Прижмите</strong><span>Семя должно коснуться влажного субстрата всей плоскостью.</span></div></li>
+            <li><div><strong>Присыпьте 1–2 мм</strong><span>Тонкий слой мелкого кварца или той же смеси фиксирует семя, но не лишает света и воздуха.</span></div></li>
+            <li><div><strong>Увлажните снизу</strong><span>Или мелким распылением — без струи, которая утащит семена.</span></div></li>
+            <li><div><strong>Накройте неплотно</strong><span>Крышка удерживает влагу, щель оставляет газообмен.</span></div></li>
+          </ol>
+          <div class="source-label practice">Практический протокол; контролируемого опыта по глубине посева для вида не опубликовано</div>
+        </div>
+        <div class="mosaic seed">
+          <figure><img src="assets/seeds-black.webp" alt="Мелкие чёрные семена Drimia intricata"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/26268794" target="_blank" rel="noreferrer">Marion Maclean · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/seedling-wild.webp" alt="Молодой сеянец на поверхности почвы"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/225054976" target="_blank" rel="noreferrer">Jimmy Whatmore · CC0</a></figcaption></figure>
+          <figure><img src="assets/seedling-bulb.webp" alt="Молодая луковица в рыхлой среде"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/225054976" target="_blank" rel="noreferrer">Jimmy Whatmore · CC0</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Режим проращивания">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">10 · семена / режим</div>
+          <h2>Тепло + свет +<br><span class="sand">влажно, не герметично.</span></h2>
+          <div class="conditions">
+            <div class="condition"><b>20–25°C</b><strong>Температура</strong><span>Отправная точка из опыта коллекционера; краткие подъёмы выше не равны постоянному жаркому режиму.</span></div>
+            <div class="condition"><b>80–150</b><strong>PPFD, µmol·m⁻²·s⁻¹</strong><span>Рабочий диапазон для сеянцев под лампой; повышайте постепенно.</span></div>
+            <div class="condition"><b>12–14 ч</b><strong>Фотопериод</strong><span>Ровный ежедневный свет без перегрева крышки и субстрата.</span></div>
+            <div class="condition"><b>1 щель</b><strong>Воздухообмен</strong><span>До всходов — небольшая вентиляция; после всходов крышку снять за 3–5 дней.</span></div>
+          </div>
+          <div class="source-label practice">20–25°C и всходы около двух недель — частный отчёт [9]; световые числа — стартовая настройка, не видовой стандарт</div>
+        </div>
+        <div class="photo">
+          <img src="assets/seedling-tray.webp" alt="Сеянцы и молодые растения в коллекции">
+          <div class="credit"><a href="https://www.inaturalist.org/observations/216830080" target="_blank" rel="noreferrer">Igor Balashov · iNaturalist · CC BY</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide light" data-title="Календарь всходов">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">11 · семена / календарь</div>
+          <h2>Медленно —<br><span class="accent">это нормально.</span></h2>
+          <div class="timeline">
+            <div class="timeline-row"><time>День 0</time><div><b>Посев</b><span>Ровная влага, 20–25°C, яркий рассеянный свет.</span></div></div>
+            <div class="timeline-row"><time>7–14</time><div><b>Возможны первые всходы</b><span>Коллекционер сообщил о прорастании свежих домашних семян в первые две недели [9].</span></div></div>
+            <div class="timeline-row"><time>15–30+</time><div><b>Не списывать посев</b><span>Возраст семян и микроклимат меняют срок; поддерживайте режим без раскопок.</span></div></div>
+            <div class="timeline-row"><time>4–8 нед.</time><div><b>Очень слабая подкормка</b><span>Только после устойчивого роста; ⅛–¼ дозы полного удобрения.</span></div></div>
+            <div class="timeline-row"><time>3–12 мес.</time><div><b>Наращивание луковички</b><span>Темп очень медленный; LLIFLE отдельно предупреждает о медленном росте сеянцев [7].</span></div></div>
+          </div>
+          <div class="source-label practice">Сроки — ориентиры наблюдения, а не гарантия всхожести партии</div>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/seedling-wild.webp" alt="Ювенильное растение Drimia intricata"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/225054976" target="_blank" rel="noreferrer">Jimmy Whatmore · CC0</a></figcaption></figure>
+          <figure><img src="assets/seedling-bulb.webp" alt="Формирующаяся молодая луковица"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/225054976" target="_blank" rel="noreferrer">Jimmy Whatmore · CC0</a></figcaption></figure>
+          <figure><img src="assets/seedling-tray.webp" alt="Молодые луковичные в небольших горшках"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/216830080" target="_blank" rel="noreferrer">Igor Balashov · CC BY</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Первый год">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">12 · семена / первый год</div>
+          <h2>Маленький корень<br><span class="sand">не любит крайностей.</span></h2>
+          <ul class="facts">
+            <li><b>Вода</b><span>Дайте поверхности слегка посветлеть, затем промочите. Не держите ни в болоте, ни неделями насухо.</span></li>
+            <li><b>Свет</b><span>Добавляйте по 10–15% в неделю; бледный вытянутый рост — сигнал недостатка света.</span></li>
+            <li><b>Пикировка</b><span>Не торопитесь. Пересаживайте, когда ком держится корнями или растения действительно мешают друг другу.</span></li>
+            <li><b>Луковичка</b><span>У сеянца не поднимайте её специально над грунтом: сначала важнее стабильные корни.</span></li>
+            <li><b>Подкормка</b><span>⅛–¼ дозы полного удобрения с микроэлементами раз в 3–4 полива в активном росте.</span></li>
+          </ul>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/seedling-wild.webp" alt="Ювенильная Drimia intricata в природе"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/225054976" target="_blank" rel="noreferrer">Природа · Jimmy Whatmore · CC0</a></figcaption></figure>
+          <figure><img src="assets/seedling-tray.webp" alt="Молодые растения в коллекции"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/216830080" target="_blank" rel="noreferrer">Коллекция · Igor Balashov · CC BY</a></figcaption></figure>
+          <figure><img src="assets/seedling-bulb.webp" alt="Молодая луковица в природном субстрате"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/225054976" target="_blank" rel="noreferrer">Природа · Jimmy Whatmore · CC0</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide light" data-title="Диагностика посева">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">13 · семена / если не получается</div>
+          <h2>Смотреть на симптом.<br><span class="accent">Менять одну вещь.</span></h2>
+          <table class="diagnostic">
+            <thead><tr><th>Симптом</th><th>Вероятно</th><th>Что делать</th></tr></thead>
+            <tbody>
+              <tr><td><b>Нет всходов 30 дней</b></td><td>старые семена, холод, глубокий посев</td><td>не раскапывать; проверить 20–25°C и влагу, ждать дольше</td></tr>
+              <tr><td><b>Белый пушок</b></td><td>мертвое семя + застойный воздух</td><td>удалить очаг, приоткрыть крышку, сократить поверхностную воду</td></tr>
+              <tr><td><b>Сеянец лёг</b></td><td>загнивание шейки / damping-off</td><td>удалить поражённое, усилить воздух, держать поверхность менее мокрой</td></tr>
+              <tr><td><b>Бледная «нитка»</b></td><td>недостаток света</td><td>прибавлять свет постепенно, не компенсировать удобрением</td></tr>
+              <tr><td><b>Белёсое пятно</b></td><td>ожог после резкой перестановки</td><td>отодвинуть лампу, адаптировать ступенчато</td></tr>
+            </tbody>
+          </table>
+          <div class="source-label practice">Общие риски рассады; видоспецифического фитопатологического протокола нет</div>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/seedling-tray.webp" alt="Контейнеры с молодыми растениями для контроля состояния"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/216830080" target="_blank" rel="noreferrer">Igor Balashov · CC BY</a></figcaption></figure>
+          <figure><img src="assets/seedling-wild.webp" alt="Здоровый ювенильный рост"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/225054976" target="_blank" rel="noreferrer">Jimmy Whatmore · CC0</a></figcaption></figure>
+          <figure><img src="assets/home-stems.webp" alt="Здоровые зелёные ветвящиеся побеги"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/240505616" target="_blank" rel="noreferrer">Oleksandr Shynder · CC BY</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Свет взрослому растению">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">14 · взрослое растение / свет</div>
+          <h2>Светить на побеги.<br><span class="sand">Не жарить луковицу.</span></h2>
+          <div class="conditions">
+            <div class="condition"><b>150–300</b><strong>PPFD, µmol·m⁻²·s⁻¹</strong><span>Стартовый домашний диапазон для активного взрослого растения.</span></div>
+            <div class="condition"><b>12–14 ч</b><strong>Под лампой</strong><span>Измеряйте у верхней части зелёных побегов, не на столе.</span></div>
+            <div class="condition"><b>7–14 дней</b><strong>Адаптация</strong><span>После тени или зимы увеличивайте прямое солнце постепенно.</span></div>
+            <div class="condition"><b>тень</b><strong>На луковицу в жару</strong><span>LLIFLE советует защищать луковицу от перегрева летом [7].</span></div>
+          </div>
+          <p class="small" style="margin-top:18px">PPFD — количество фотосинтетического света. Если прибора нет: яркое окно с несколькими часами мягкого солнца и контролем нагрева.</p>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/home-stems.webp" alt="Зелёные фотосинтезирующие побеги у окна"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/240505616" target="_blank" rel="noreferrer">Дом · Oleksandr Shynder · CC BY</a></figcaption></figure>
+          <figure><img src="assets/habitat-rocks.webp" alt="Растение при ярком природном освещении"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/72247359" target="_blank" rel="noreferrer">Природа · Sarel Eloff · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/bulb-home.webp" alt="Луковица в домашней коллекции"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/333961876" target="_blank" rel="noreferrer">Дом · Qingchen Ye · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide light" data-title="Полив и покой">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">15 · взрослое растение / вода</div>
+          <h2>Поливать по росту,<br><span class="accent">не по дню недели.</span></h2>
+          <div class="timeline">
+            <div class="timeline-row"><time>Новый побег</time><div><b>Возобновить осторожно</b><span>Первый полив умеренный; следующий — после заметного просыхания.</span></div></div>
+            <div class="timeline-row"><time>Активный рост</time><div><b>Пролив и слив</b><span>Промочить весь ком, убрать воду из поддона, дать субстрату почти просохнуть.</span></div></div>
+            <div class="timeline-row"><time>Цветение / плоды</time><div><b>Не устраивать резкую засуху</b><span>Растению нужна работающая зелёная система, но застой воды всё ещё опасен.</span></div></div>
+            <div class="timeline-row"><time>Побег желтеет</time><div><b>Снижать полив</b><span>Не пытаться «оживить» естественное завершение цикла лишней водой.</span></div></div>
+            <div class="timeline-row"><time>Покой</time><div><b>Сухо и прохладнее</b><span>LLIFLE: постепенно прекратить полив после усыхания стебля; ориентир зимовки 10–15°C [7].</span></div></div>
+          </div>
+          <div class="source-label">Важная оговорка: широкий ареал означает вариабельность; сигнал конкретной луковицы важнее календарного месяца</div>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/home-pot.webp" alt="Домашнее растение в период активного роста"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/118766759" target="_blank" rel="noreferrer">Yulia Kozina · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/fruits-green.webp" alt="Плоды на активном зелёном побеге"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/327147361" target="_blank" rel="noreferrer">Nicholas Wightman · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/habitat-woodland.webp" alt="Сезонно сухое природное местообитание"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/327147361" target="_blank" rel="noreferrer">Nicholas Wightman · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Грунт и подкормка">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">16 · взрослое растение / грунт и питание</div>
+          <h2>Больше минералов.<br><span class="sand">Меньше азота.</span></h2>
+          <div class="mix">
+            <div class="mix-bar" aria-label="Смесь для взрослого растения: 75 процентов минералов и 25 процентов органики">
+              <div class="mix-part mineral" style="width:75%"><strong>75%</strong><span>пемза · лава · цеолит · крупный песок</span></div>
+              <div class="mix-part organic" style="width:25%"><strong>25%</strong><span>кокос / качественный грунт</span></div>
+            </div>
+          </div>
+          <ul class="facts" style="margin-top:22px">
+            <li><b>Горшок</b><span>устойчивый, с большим сливным отверстием; размер лишь немного больше корневой системы.</span></li>
+            <li><b>Посадка</b><span>взрослую здоровую луковицу можно оставить частично открытой; сеянцы так не поднимают.</span></li>
+            <li><b>Формула</b><span>полное удобрение для кактусов с микроэлементами, умеренный азот и повышенный калий; ориентир N–P–K около 2–1–3.</span></li>
+            <li><b>Доза</b><span>¼–½ нормы на этикетке раз в 3–4 полива только в активном росте; в покое не кормить.</span></li>
+          </ul>
+          <p class="micro">2–1–3 — это соотношение частей N:P:K, а не количество миллилитров. Реальная концентрация определяется этикеткой конкретного продукта.</p>
+          <div class="source-label">LLIFLE рекомендует хорошо дренируемую смесь и удобрение для кактусов с повышенным K и микроэлементами [7]</div>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/bulb-home.webp" alt="Взрослая луковица в минеральном субстрате"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/333961876" target="_blank" rel="noreferrer">Qingchen Ye · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/home-pot.webp" alt="Небольшой горшок с Drimia intricata"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/118766759" target="_blank" rel="noreferrer">Yulia Kozina · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/habitat-zambia.webp" alt="Каменистая природная почва"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/142366732" target="_blank" rel="noreferrer">Nicholas Wightman · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide light" data-title="Болезни и вредители">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">17 · защита</div>
+          <h2>Главные враги —<br><span class="rust">сырость и мучнистый червец.</span></h2>
+          <table class="diagnostic">
+            <thead><tr><th>Проблема</th><th>Как узнать</th><th>Тактика</th></tr></thead>
+            <tbody>
+              <tr><td><b>Гниль луковицы / корней</b></td><td>мягкость, потемнение, запах; чаще после холодной сырости</td><td>изолировать, вынуть, удалить нежизнеспособное чистым инструментом, подсушить, пересадить в сухую пористую смесь</td></tr>
+              <tr><td><b>Мучнистый червец</b></td><td>белые ватные скопления под сухими чешуями и между луковицами</td><td>карантин, аккуратная очистка, точечная обработка; препарат — только по местной этикетке, повторный осмотр</td></tr>
+              <tr><td><b>Плесень сеянцев</b></td><td>налёт на семени или поверхности</td><td>убрать источник, добавить воздух, снизить поверхностную влажность</td></tr>
+              <tr><td><b>Солнечный ожог</b></td><td>сухие белёсые пятна после резкого усиления света</td><td>притенить и адаптировать; повреждение не лечится, но не распространяется</td></tr>
+            </tbody>
+          </table>
+          <p class="small" style="margin-top:16px"><b>Безопасность:</b> не считать растение пищевым. Видоспецифической токсикологической оценки не найдено; держите луковицы и семена вне доступа детей и животных.</p>
+          <div class="source-label">Мучнистый червец прямо отмечен для вида в LLIFLE [7]; остальные пункты — общая диагностика луковичных и рассады</div>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/bulb-home.webp" alt="Луковица, которую удобно осматривать на вредителей"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/333961876" target="_blank" rel="noreferrer">Qingchen Ye · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/home-stems.webp" alt="Здоровые зелёные стебли растения"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/240505616" target="_blank" rel="noreferrer">Oleksandr Shynder · CC BY</a></figcaption></figure>
+          <figure><img src="assets/seedling-tray.webp" alt="Коллекция, где важен регулярный осмотр"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/216830080" target="_blank" rel="noreferrer">Igor Balashov · CC BY</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Короткий рецепт">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">18 · карточка посева</div>
+          <h2>Семь опорных<br><span class="sand">настроек.</span></h2>
+          <div class="recipe">
+            <div><b>01</b><span>свежие чёрные семена из сухой коробочки</span></div>
+            <div><b>02</b><span>60% минералов + 40% влагоёмкой части</span></div>
+            <div><b>03</b><span>прижать и присыпать всего на 1–2 мм</span></div>
+            <div><b>04</b><span>20–25°C как стартовая температура</span></div>
+            <div><b>05</b><span>80–150 PPFD, 12–14 часов</span></div>
+            <div><b>06</b><span>равномерно влажно, но с вентиляцией</span></div>
+            <div><b>07</b><span>не тревожить: рост сеянцев очень медленный</span></div>
+          </div>
+          <p class="small" style="margin-top:18px">Если партия ценная, записывайте температуру, дату первого всхода и потери. Так общий совет превращается в ваш собственный надёжный протокол.</p>
+        </div>
+        <div class="mosaic seed">
+          <figure><img src="assets/seeds-black.webp" alt="Семена Drimia intricata в раскрытой коробочке"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/26268794" target="_blank" rel="noreferrer">Marion Maclean · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/seedling-wild.webp" alt="Молодой сеянец Drimia intricata"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/225054976" target="_blank" rel="noreferrer">Jimmy Whatmore · CC0</a></figcaption></figure>
+          <figure><img src="assets/bulb-home.webp" alt="Взрослая домашняя луковица"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/333961876" target="_blank" rel="noreferrer">Qingchen Ye · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide light" data-title="Источники">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">19 · источники</div>
+          <h2>Что подтверждено.<br><span class="accent">Что остаётся практикой.</span></h2>
+          <ol class="sources">
+            <li><b>[1]</b><span><a href="https://www.gbif.org/species/2771439" target="_blank" rel="noreferrer">GBIF Backbone Taxonomy: Drimia intricata</a> — принятое имя и классификация.</span></li>
+            <li><b>[2]</b><span><a href="https://www.gbif.org/species/5304051" target="_blank" rel="noreferrer">GBIF: Schizobasis intricata</a> — статус синонима.</span></li>
+            <li><b>[3]</b><span>Manning, J.C., Deacon, J., Goldblatt, P. (2014). <a href="https://doi.org/10.1016/j.sajb.2014.07.011" target="_blank" rel="noreferrer">Review of the Schizobasis group of Drimia</a>. South African Journal of Botany 94: 263–269. CC BY.</span></li>
+            <li><b>[4]</b><span><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1017441-1" target="_blank" rel="noreferrer">Plants of the World Online, Kew</a> — принятый таксон и родной ареал.</span></li>
+            <li><b>[5]</b><span><a href="https://www.rhs.org.uk/plants/523855/drimia-intricata/details" target="_blank" rel="noreferrer">Royal Horticultural Society</a> — принятое имя и синоним.</span></li>
+            <li><b>[6]</b><span><a href="https://www.inaturalist.org/taxa/584155-Drimia-intricata" target="_blank" rel="noreferrer">iNaturalist taxon 584155</a> — наблюдения, фенология и фотоматериал.</span></li>
+            <li><b>[7]</b><span><a href="https://www.llifle.com/Encyclopedia/BULBS/Family/Hyacinthaceae/28078/Drimia_intricata" target="_blank" rel="noreferrer">LLIFLE: Drimia intricata</a> — морфология и садоводческая практика, CC BY-SA.</span></li>
+            <li><b>[8]</b><span><a href="https://www.rarexoticseeds.com/en/schizobasis-intricata-seeds.html" target="_blank" rel="noreferrer">Rare Exotic Seeds</a> — вторичный практический источник о субстрате и медленном росте.</span></li>
+            <li><b>[9]</b><span><a href="https://testudinaria.blogspot.com/2013/03/schizobasis-intricata.html" target="_blank" rel="noreferrer">Caudex &amp; Pachycaul</a> — частный опыт посева: 20–25°C и первые две недели.</span></li>
+            <li><b>[10–12]</b><span>Полевые наблюдения iNaturalist <a href="https://www.inaturalist.org/observations/327147361" target="_blank" rel="noreferrer">327147361</a>, <a href="https://www.inaturalist.org/observations/142366732" target="_blank" rel="noreferrer">142366732</a>, <a href="https://www.inaturalist.org/observations/26268794" target="_blank" rel="noreferrer">26268794</a> — плоды, семена и местообитания.</span></li>
+          </ol>
+          <p class="micro" style="margin-top:14px">Проверено 14 августа 2026 года. Числа PPFD, состав смеси и глубина посева помечены как рабочий стартовый протокол: это не результаты контролируемого видового опыта.</p>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/flowers.webp" alt="Цветки Drimia intricata в природе"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/65572773" target="_blank" rel="noreferrer">Craig Peter · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/habitat-woodland.webp" alt="Природное местообитание в Замбии"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/327147361" target="_blank" rel="noreferrer">Nicholas Wightman · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/seeds-black.webp" alt="Семена в зрелой коробочке"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/26268794" target="_blank" rel="noreferrer">Marion Maclean · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Фотокредиты">
+      <div class="slide-inner split">
+        <div class="copy">
+          <div class="kicker">20 · фотографии</div>
+          <h2>Каждый кадр —<br><span class="sand">с автором и лицензией.</span></h2>
+          <ul class="sources photo-credits">
+            <li><b>01</b><span>Sarel Eloff — <a href="https://www.inaturalist.org/observations/72247359" target="_blank" rel="noreferrer">obs. 72247359</a>, CC BY-NC.</span></li>
+            <li><b>02</b><span>Craig Peter — <a href="https://www.inaturalist.org/observations/65572773" target="_blank" rel="noreferrer">obs. 65572773</a>, CC BY-NC.</span></li>
+            <li><b>03</b><span>Nicholas Wightman — <a href="https://www.inaturalist.org/observations/327147361" target="_blank" rel="noreferrer">obs. 327147361</a> и <a href="https://www.inaturalist.org/observations/142366732" target="_blank" rel="noreferrer">142366732</a>, CC BY-NC.</span></li>
+            <li><b>04</b><span>Marion Maclean — <a href="https://www.inaturalist.org/observations/26268794" target="_blank" rel="noreferrer">obs. 26268794</a>, CC BY-NC.</span></li>
+            <li><b>05</b><span>Qingchen Ye — <a href="https://www.inaturalist.org/observations/333961876" target="_blank" rel="noreferrer">obs. 333961876</a>, CC BY-NC.</span></li>
+            <li><b>06</b><span>Yulia Kozina — <a href="https://www.inaturalist.org/observations/118766759" target="_blank" rel="noreferrer">obs. 118766759</a>, CC BY-NC.</span></li>
+            <li><b>07</b><span>Oleksandr Shynder — <a href="https://www.inaturalist.org/observations/240505616" target="_blank" rel="noreferrer">obs. 240505616</a>, CC BY.</span></li>
+            <li><b>08</b><span>Igor Balashov — <a href="https://www.inaturalist.org/observations/216830080" target="_blank" rel="noreferrer">obs. 216830080</a>, CC BY.</span></li>
+            <li><b>09</b><span>Jimmy Whatmore — <a href="https://www.inaturalist.org/observations/225054976" target="_blank" rel="noreferrer">obs. 225054976</a>, CC0.</span></li>
+            <li><b>10</b><span>leandra-k_89 — <a href="https://www.inaturalist.org/observations/52262474" target="_blank" rel="noreferrer">obs. 52262474</a>, CC BY-SA.</span></li>
+          </ul>
+          <p class="micro" style="margin-top:14px">Все изображения получены через iNaturalist Open Data. Не-коммерческие лицензии CC BY-NC сохранены; авторы и ссылки указаны у кадров и в этом списке.</p>
+        </div>
+        <div class="mosaic three">
+          <figure><img src="assets/hero.webp" alt="Drimia intricata в природе"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/72247359" target="_blank" rel="noreferrer">Sarel Eloff · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/home-pot.webp" alt="Drimia intricata дома"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/118766759" target="_blank" rel="noreferrer">Yulia Kozina · CC BY-NC</a></figcaption></figure>
+          <figure><img src="assets/seeds-black.webp" alt="Семена Drimia intricata"><figcaption class="credit"><a href="https://www.inaturalist.org/observations/26268794" target="_blank" rel="noreferrer">Marion Maclean · CC BY-NC</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="topline" aria-hidden="true"><div class="progress"></div></div>
+  <div class="chrome">
+    <div class="brand">Drimia intricata · семенной гид</div>
+    <nav class="nav" aria-label="Навигация по презентации">
+      <button id="prev" type="button" aria-label="Предыдущий слайд">←</button>
+      <button id="next" type="button" aria-label="Следующий слайд">→</button>
+    </nav>
+    <div class="counter"><span id="current">01</span> / <span id="total">21</span></div>
+  </div>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const current = document.getElementById('current');
+      const total = document.getElementById('total');
+      const progress = document.querySelector('.progress');
+      let index = 0;
+      let touchStartX = 0;
+
+      const fromHash = () => {
+        const match = location.hash.match(/^#(\d+)$/);
+        return match ? Math.min(Math.max(Number(match[1]) - 1, 0), slides.length - 1) : 0;
+      };
+
+      const show = (nextIndex, updateHash = true) => {
+        index = Math.min(Math.max(nextIndex, 0), slides.length - 1);
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+          slide.classList.toggle('previous', i < index);
+          slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+          if (i === index) slide.scrollTop = 0;
+        });
+        current.textContent = String(index + 1).padStart(2, '0');
+        total.textContent = String(slides.length).padStart(2, '0');
+        progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+        prev.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        document.title = `${slides[index].dataset.title} — Drimia intricata`;
+        if (updateHash) history.replaceState(null, '', `#${index + 1}`);
+      };
+
+      prev.addEventListener('click', () => show(index - 1));
+      next.addEventListener('click', () => show(index + 1));
+      document.addEventListener('keydown', (event) => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(index + 1); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(index - 1); }
+        if (event.key === 'Home') { event.preventDefault(); show(0); }
+        if (event.key === 'End') { event.preventDefault(); show(slides.length - 1); }
+      });
+      document.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
+      document.addEventListener('touchend', (event) => {
+        const delta = event.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(delta) > 55) show(index + (delta < 0 ? 1 : -1));
+      }, { passive: true });
+      window.addEventListener('hashchange', () => show(fromHash(), false));
+      show(fromHash(), false);
+    })();
+  </script>
+</body>
+</html>
